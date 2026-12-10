@@ -43,8 +43,7 @@ def clean_df (menu:pd.DataFrame)->pd.DataFrame:
     menu = remove_empty(menu)
     menu["calories"] = menu["calories"].apply(lambda row: clean_values(row))
     menu["fat"] = menu["fat"].apply(lambda row: clean_values(row))
-    menu["fiber"] = menu["fiber"].apply(lambda row: clean_values(row))
-    menu["sugars"] = menu["sugars"].apply(lambda row: clean_values(row))
+    menu["carbs"] = menu["carbs"].apply(lambda row: clean_values(row))
     menu["protein"] = menu["protein"].apply(lambda row: clean_values(row))
     menu.to_csv("cache/menu/panera_menu_cleaned.csv", index=False)
     print(f"Data loaded to cache/menu/panera_menu_cleaned.csv")
@@ -54,4 +53,4 @@ def clean_df (menu:pd.DataFrame)->pd.DataFrame:
 if __name__ == "__main__":
     
    menu = clean_df(menu)
-   print(menu.sample(5))
+   print(menu.head(5))

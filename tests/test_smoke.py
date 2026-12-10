@@ -9,12 +9,22 @@ import subprocess
 import sys
 
 
-def test_project_runs():
+def test_cleaning_runs():
     result = subprocess.run(
-        [sys.executable, "code/project.py"],
+        [sys.executable, "code/pipeline_code/cleaning.py"],
         capture_output=True,
         text=True,
         timeout=60,
     )
     assert result.returncode == 0, result.stderr
-    assert "HELLO FROM MY IST356 PROJECT!" in result.stdout
+    assert "Data loaded" in result.stdout
+
+def test_analysis_runs():
+    result = subprocess.run(
+        [sys.executable, "code/pipeline_code/analysis.py"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "Menu classified!" in result.stdout

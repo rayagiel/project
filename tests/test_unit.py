@@ -11,15 +11,18 @@ from playwright.sync_api import sync_playwright
 from pipeline_code.cleaning import clean_values
 
 from pipeline_code.scraper import extract, transform, load
-from pipeline_code.cleaning import remove_empty, clean_values, clean_df
+from pipeline_code.cleaning import remove_empty, clean_values, clean_df, total_carbs
+from pipeline_code.analysis import rank_protein, rank_carbs, rank_fats, classify_items, identify_post_meals, add_classification, filter_menu
+from pipeline_code.locator import call_api, extract_location
+
 items = ["cache/data/apple.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
 
 def test_scraper():
     with sync_playwright() as playwright:
         items = extract(playwright)
 
-    assert items[0] == "asiago-cheese-bagel.html"
-    assert items[-1] == "vegetarian-summer-corn-chowder/bread-bowl.html"
+    assert items[0] == "cache/data/asiago-cheese-bagel.html"
+    assert items[-1] == "cache/data/vegetarian-summer-corn-chowder/bread-bowl.html"
 
 
 def test_transform():
@@ -56,3 +59,48 @@ def test_clean_df():
     df2 = clean_df(df)
     assert df2.loc[0,"calories"] == 80
     assert df2.loc[0,"fat"] == 0
+
+def test_total_carbs():
+    assert total_carbs(5, 4) == 9
+    assert total_carbs(0, 0) == 0
+
+def test_rank_protein():
+    assert rank_protein(30) == "high"
+    assert rank_protein(15) == "moderate"
+    assert rank_protein(5) == "low"
+
+def test_rank_carbs():
+    assert rank_carbs(70) == "high"
+    assert rank_carbs(40) == "moderate"
+
+def test_rank_fats():
+    assert rank_fats(25) == "high"
+    assert rank_fats(5) == "low"
+
+def test_classify_items():
+    assert classify_items("high", "high", "moderate") == "well before"
+    assert classify_items("low", "low", "low") == "right before"
+    assert classify_items("moderate", "moderate", "low") == "before"
+    assert classify_items("low", "moderate", "low") == "other"
+    assert classify_items("high", "low", "low") == "other"
+
+def test_identify_post_meals():
+    assert identify_post_meals("well before") == True
+    assert identify_post_meals("before") == False
+    assert identify_post_meals("other") == False
+
+def test_add_classification():
+    menu= add_classification("cache/menu/panera_menu_cleaned.csv")
+    assert "when" in menu.columns
+    assert "post_workout" in menu.columns
+    assert len(menu.columns) == 12
+
+def test_filter_menu():
+    menu = pd.DataFrame({"post_workout": [True, False]})
+    menu2 = pd.DataFrame({"when": ["well before", "well before", "before", "right before"]})
+    filtered = filter_menu(menu, "post workout")
+    filtered2 = filter_menu(menu2, "well before")
+    assert len(filtered) == 2
+
+def test_call_api():
+    

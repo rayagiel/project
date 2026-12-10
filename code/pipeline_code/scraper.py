@@ -27,7 +27,7 @@ souffle = ['four-cheese', 'spinach-artichoke', 'spinach-bacon','ham-swiss']
 focaccia = ["black-pepper","asiago-cheese", 'sea-salt']
 brittany = ['cherry-cheese', 'cheese-brittany', 'chocolate']
 oatmeal =['strawberries-pecans', 'almonds-quinoa-honey', 'berries-granola'] 
-SKIP_CATEGORIES = ["drinks", "espresso_drinks", "frozen_drinks", "hot_drinks", "iced_drinks", "salad_dressings"]
+
 
 def extract(playwright: Playwright) -> list[str]:
     """
@@ -42,15 +42,13 @@ def extract(playwright: Playwright) -> list[str]:
     context = browser.new_context()
     page = context.new_page()
     page.goto(url)
-    #
+    
     #for heading in headings:
     items = []
     result = []
     headings = page.query_selector_all("h2")
     for heading in headings:
         category = heading.inner_text().replace(" ", "_").replace("&", "").replace(",", "").lower()
-        if category in SKIP_CATEGORIES:
-            continue
         box = heading.query_selector("xpath=following-sibling::div[1]")
         if box is None:
             continue
@@ -123,8 +121,7 @@ def transform(playwright: Playwright, menu_file: list[str]) -> list[dict]:
         item = path.split("/")[-1].replace(".html", "")
         calories = page.get_by_title("Calories in a").first.all_inner_texts()
         fat = page.get_by_title("Amount of fat ").first.all_inner_texts()
-        fiber = page.get_by_title("Amount of fiber").first.all_inner_texts()
-        sugars = page.get_by_title("Amount of sugar ").first.all_inner_texts()
+        carbs = page.get_by_title("Amount of carbohydrates ").first.all_inner_texts()
         protein = page.get_by_title("Amount of protein ").first.all_inner_texts()
 
         # store in a dictionary
@@ -132,8 +129,7 @@ def transform(playwright: Playwright, menu_file: list[str]) -> list[dict]:
             "item": item,
             "calories": calories,
             "fat": fat,
-            "fiber": fiber,
-            "sugars": sugars,
+            "carbs": carbs,
             "protein": protein
         }
         # add the dictionary to the result list
