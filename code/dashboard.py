@@ -19,33 +19,36 @@ from pipeline_code.locator import api_call, extract_locations
 menu = pd.read_csv("cache/menu/panera_menu_classified.csv")
 
 st.title("What should you order at Panera?")
-st.text("Based on when you are going to workout, the app will suggest menu items for you to order.")
+st.text("Based on when you are working out, the app will suggest menu items for you to order.")
 tab1, tab2 = st.tabs(["Menu Selector", "Panera Finder"])
 
 
 with tab1:
-    time = st.selectbox("When are you going to workout?", ["In 3-4 Hours", "In 1-2 Hours", "Now", "Post Workout"])
-    if time == "In 3-4 Hours":
-        when = "well before"
-    if time == "In 1-2 Hours":
-        when = "before"
-    if time == "Now":
-        when = "right before"
-    if time == "Post Workout":
-        when = "post workout"
-    filtered = filter_menu(menu, when)
-    options = []
-    for row in filtered.itertuples():
-        item = row.item.replace("-", " ").title()
-        options.append(item)
-    st.title("Menu Options")
-    for i in options:
-        st.write(i)
-            
+    st.header("Menu Selector")
+    time = st.selectbox("When are you working out?", ["In 3-4 Hours", "In 1-2 Hours", "Right Now", "Post Workout"],
+                        index = None, placeholder="Select when you are working out.")
+    if time:
+        if time == "In 3-4 Hours":
+            when = "well before"
+        if time == "In 1-2 Hours":
+            when = "before"
+        if time == "Right Now":
+            when = "right before"
+        if time == "Post Workout":
+            when = "post workout"
+        filtered = filter_menu(menu, when)
+        options = []
+        for row in filtered.itertuples():
+            item = row.item.replace("-", " ").title()
+            options.append(item)
+        st.subheader("Menu Options")
+        for i in options:
+            st.write(i)
+                
 
 with tab2:
     st.title("Find Panera Locations Near You")
-    location = st.text_input("Enter your city", "Syracuse")
+    location = st.text_input("Enter your city")
     if location:
         data = api_call(location)
         locations = extract_locations(data)
