@@ -1,0 +1,263 @@
+item,calories,fat,carbs,protein,protein_rank,carbs_rank,fats_rank,when,post_workout
+asiago-cheese-bagel,320.0,5.0,55.0,14.0,moderate,moderate,low,before,False
+blueberry-bagel,330.0,2.0,68.0,11.0,moderate,high,low,other,False
+chive-onion-cream-cheese,130.0,10.0,2.0,6.0,low,low,moderate,other,False
+chocolate-chip-bagel,360.0,5.0,69.0,11.0,moderate,high,low,other,False
+cinnamon-crunch-bagel,420.0,6.0,82.0,10.0,moderate,high,low,other,False
+cinnamon-swirl-raisin-bagel,310.0,2.0,65.0,10.0,moderate,high,low,other,False
+everything-bagel,290.0,1.5,58.0,10.0,moderate,moderate,low,before,False
+honey-walnut-cream-cheese,140.0,10.0,8.0,3.0,low,low,moderate,other,False
+plain-bagel,280.0,1.0,57.0,10.0,moderate,moderate,low,before,False
+plain-cream-cheese,180.0,17.0,4.0,2.0,low,low,moderate,other,False
+sesame-bagel,290.0,3.0,57.0,11.0,moderate,moderate,low,before,False
+sprouted-grain-bagel-flat,180.0,2.0,34.0,7.0,low,moderate,low,other,False
+brioche-roll,210.0,7.0,31.0,7.0,low,moderate,low,other,False
+ciabatta,150.0,2.0,30.0,6.0,low,moderate,low,other,False
+classic-white-bread,160.0,4.0,27.0,6.0,low,low,low,right before,False
+country-bread,130.0,0.0,28.0,5.0,low,low,low,right before,False
+focaccia-black-pepper,140.0,2.0,26.0,5.0,low,low,low,right before,False
+focaccia-asiago-cheese,150.0,3.0,24.0,6.0,low,low,low,right before,False
+focaccia-sea-salt,160.0,2.0,30.0,6.0,low,moderate,low,other,False
+french-baguette,140.0,0.0,29.0,5.0,low,low,low,right before,False
+new-england-roll,250.0,5.0,44.0,9.0,low,moderate,low,other,False
+sourdough-bread,150.0,0.0,31.0,6.0,low,moderate,low,other,False
+sourdough-soup-bowl,670.0,5.0,130.0,27.0,high,high,low,other,False
+sprouted-grain-roll,170.0,2.0,32.0,6.0,low,moderate,low,other,False
+tomato-basil-bread,130.0,0.0,27.0,5.0,low,low,low,right before,False
+whole-grain-bread,130.0,1.0,25.0,6.0,low,low,low,right before,False
+avocado-egg-white-spinach-breakfast-power-sandwich,410.0,14.0,52.0,12.0,moderate,moderate,moderate,other,False
+bacon-egg-cheese-on-asiago-cheese-bagel,610.0,28.0,55.0,34.0,high,moderate,high,other,False
+bacon-egg-cheese-sandwich,490.0,23.0,45.0,27.0,high,moderate,high,other,False
+bacon-scrambled-egg-tomato-wrap,430.0,23.0,32.0,28.0,high,moderate,high,other,False
+baked-egg-souffle-four-cheese,410.0,28.0,37.0,15.0,moderate,moderate,high,other,False
+baked-egg-souffle-spinach-artichoke,520.0,33.0,38.0,19.0,moderate,moderate,high,other,False
+baked-egg-souffle-spinach-bacon,540.0,35.0,37.0,20.0,moderate,moderate,high,other,False
+baked-egg-souffle-ham-swiss,440.0,29.0,37.0,19.0,moderate,moderate,high,other,False
+chipotle-chicken-egg-avocado-wrap,470.0,26.0,34.0,30.0,high,moderate,high,other,False
+egg-cheese-sandwich,400.0,16.0,44.0,21.0,moderate,moderate,moderate,other,False
+fresh-fruit-cup,60.0,0.0,15.0,1.0,low,low,low,right before,False
+greek-yogurt-with-mixed-berries,300.0,10.0,40.0,13.0,moderate,moderate,moderate,other,False
+sausage-egg-cheese-sandwich,560.0,29.0,45.0,29.0,high,moderate,high,other,False
+steel-cut-oatmeal-strawberries-pecans,340.0,14.0,51.0,6.0,low,moderate,moderate,other,False
+steel-cut-oatmeal-almonds-quinoa-honey,300.0,7.0,52.0,8.0,low,moderate,low,other,False
+bottled-water,0.0,0.0,0.0,0.0,low,low,low,right before,False
+diet-pepsi-medium,0.0,0.0,0.0,0.0,low,low,low,right before,False
+diet-pepsi-large,0.0,0.0,0.0,0.0,low,low,low,right before,False
+dr-pepper,0.0,0.0,0.0,0.0,low,low,low,right before,False
+lipton-brisk-raspberry-tea-medium,190.0,0.0,51.0,0.0,low,moderate,low,other,False
+lipton-brisk-raspberry-tea-large,300.0,0.0,82.0,0.0,low,high,low,other,False
+mountain-dew-medium,290.0,0.0,77.0,0.0,low,high,low,other,False
+mountain-dew-large,460.0,0.0,122.0,0.0,low,high,low,other,False
+organic-apple-juice,120.0,0.0,29.0,0.0,low,low,low,right before,False
+organic-chocolate-milk,150.0,3.0,23.0,8.0,low,low,low,right before,False
+organic-milk,120.0,5.0,12.0,8.0,low,low,low,right before,False
+pepsi-medium,230.0,0.0,62.0,0.0,low,high,low,other,False
+pepsi-large,370.0,0.0,100.0,0.0,low,high,low,other,False
+premium-orange-juice,160.0,0.0,37.0,3.0,low,moderate,low,other,False
+sierra-mist-medium,240.0,0.0,62.0,0.0,low,high,low,other,False
+sierra-mist-large,380.0,0.0,100.0,0.0,low,high,low,other,False
+tropical-fruit-punch-medium,260.0,0.0,68.0,0.0,low,high,low,other,False
+tropical-fruit-punch-large,420.0,0.0,109.0,0.0,low,high,low,other,False
+caffe-latte-large,160.0,6.0,16.0,10.0,moderate,low,low,other,False
+caffe-latte-regular,130.0,5.0,13.0,8.0,low,low,low,right before,False
+caffe-mocha-large,420.0,13.0,61.0,14.0,moderate,high,moderate,other,False
+caffe-mocha-regular,370.0,11.0,54.0,11.0,moderate,moderate,moderate,other,False
+cappuccino-large,160.0,6.0,16.0,10.0,moderate,low,low,other,False
+cappuccino-regular,130.0,5.0,13.0,8.0,low,low,low,right before,False
+caramel-latte-large,420.0,16.0,56.0,13.0,moderate,moderate,moderate,other,False
+caramel-latte-regular,390.0,15.0,54.0,11.0,moderate,moderate,moderate,other,False
+cinnamon-crunch-latte-large,340.0,11.0,46.0,12.0,moderate,moderate,moderate,other,False
+cinnamon-crunch-latte-regular,280.0,10.0,37.0,10.0,moderate,moderate,moderate,other,False
+espresso,5.0,0.0,1.0,0.0,low,low,low,right before,False
+vanilla-latte-large,320.0,11.0,42.0,11.0,moderate,moderate,moderate,other,False
+vanilla-latte-regular,260.0,10.0,32.0,9.0,low,moderate,moderate,other,False
+cheese-flatbread,820.0,34.0,87.0,41.0,high,high,high,other,False
+chipotle-chicken-bacon-flatbread,930.0,44.0,89.0,43.0,high,high,high,other,False
+four-cheese-flatbread-pizza,930.0,45.0,86.0,45.0,high,high,high,other,False
+margherita-flatbread,760.0,29.0,89.0,36.0,high,high,high,other,False
+pepperoni-flatbread,950.0,47.0,87.0,44.0,high,high,high,other,False
+sausage-pepperoni-flatbread-pizza,870.0,39.0,88.0,43.0,high,high,high,other,False
+frozen-caramel,480.0,18.0,76.0,5.0,low,high,moderate,other,False
+frozen-strawberry-lemonade,130.0,0.0,34.0,1.0,low,moderate,low,other,False
+green-passion-power-smoothie,200.0,0.0,51.0,2.0,low,moderate,low,other,False
+low-fat-mango-smoothie,290.0,5.0,51.0,12.0,moderate,moderate,low,before,False
+peach-blueberry-smoothie-with-almond-milk,180.0,1.0,43.0,2.0,low,moderate,low,other,False
+low-fat-strawberry-banana-smoothie,250.0,3.0,51.0,7.0,low,moderate,low,other,False
+low-fat-strawberry-smoothie-with-ginseng,270.0,5.0,44.0,11.0,moderate,moderate,low,before,False
+fat-free-superfruit-smoothie-with-ginseng,240.0,5.0,36.0,11.0,moderate,moderate,low,before,False
+power-breakfast-bowl-with-roasted-turkey,190.0,7.0,7.0,25.0,moderate,low,low,other,False
+power-breakfast-bowl-with-steak,270.0,17.0,7.0,25.0,moderate,low,moderate,other,False
+power-chicken-hummus-bowl,330.0,13.0,23.0,33.0,high,low,moderate,other,False
+power-mediterranean-chicken,360.0,20.0,12.0,35.0,high,low,moderate,other,False
+power-mediterranean-roasted-turkey,320.0,21.0,12.0,22.0,moderate,low,high,other,False
+power-steak-lettuce-wraps,280.0,16.0,7.0,28.0,high,low,moderate,other,False
+chai-tea-latte,290.0,6.0,49.0,10.0,moderate,moderate,low,before,False
+coffee-medium,20.0,0.0,3.0,1.0,low,low,low,right before,False
+coffee-large,25.0,0.0,4.0,1.0,low,low,low,right before,False
+coffee-small,15.0,0.0,2.0,1.0,low,low,low,right before,False
+coffee-decaf-medium,15.0,0.0,2.0,1.0,low,low,low,right before,False
+coffee-decaf-large,20.0,0.0,3.0,2.0,low,low,low,right before,False
+hot-chocolate,380.0,18.0,51.0,10.0,moderate,moderate,moderate,other,False
+tea-bags-all-flavors,0.0,0.0,0.0,0.0,low,low,low,right before,False
+fuji-apple-cranberry-charged-lemonade-large,430.0,0.5,106.0,1.0,low,high,low,other,False
+fuji-apple-cranberry-charged-lemonade-regular,290.0,0.0,70.0,0.0,low,high,low,other,False
+iced-caffe-latte,0.0,0.0,0.0,0.0,low,low,low,right before,False
+iced-caffe-mocha,400.0,13.0,57.0,14.0,moderate,moderate,moderate,other,False
+iced-caramel-latte,430.0,16.0,57.0,13.0,moderate,moderate,moderate,other,False
+iced-chai-tea-latte,290.0,6.0,49.0,10.0,moderate,moderate,low,before,False
+iced-coffee-20-oz,15.0,0.0,3.0,1.0,low,low,low,right before,False
+mango-yuzu-citrus-charged-lemonade-large,530.0,0.5,130.0,1.0,low,high,low,other,False
+mango-yuzu-citrus-charged-lemonade-regular,350.0,0.0,86.0,0.0,low,high,low,other,False
+strawberry-lemon-mint-charged-lemonade,0.0,0.0,0.0,0.0,low,low,low,right before,False
+smoked-ham-deli-sandwich-on-all-natural-white-loaf,260.0,9.0,30.0,17.0,moderate,moderate,low,before,False
+kids-baked-potato-soup,260.0,14.0,29.0,6.0,low,low,moderate,other,False
+kids-broccoli-cheddar-soup,230.0,13.0,19.0,9.0,low,low,moderate,other,False
+kids-caesar-salad,160.0,12.0,8.0,5.0,low,low,moderate,other,False
+kids-chicken-noodle-soup,120.0,3.0,14.0,9.0,low,low,low,right before,False
+kids-cream-of-chicken-wild-rice-soup,210.0,11.0,21.0,6.0,low,low,moderate,other,False
+kids-creamy-tomato-soup,230.0,15.0,24.0,4.0,low,low,moderate,other,False
+kids-french-onion-soup,190.0,8.0,20.0,8.0,low,low,low,right before,False
+kids-greek-salad,180.0,16.0,6.0,4.0,low,low,moderate,other,False
+grilled-cheese-sandwich-on-all-natural-white-loaf,440.0,17.0,53.0,19.0,moderate,moderate,moderate,other,False
+mac-cheese,470.0,31.0,33.0,17.0,moderate,moderate,high,other,False
+kids-new-england-clam-chowder,370.0,25.0,27.0,9.0,low,low,high,other,False
+kids-summer-corn-chowder,210.0,13.0,22.0,3.0,low,low,moderate,other,False
+kids-ten-vegetable-soup,70.0,2.0,11.0,16.0,moderate,low,low,other,False
+smoked-turkey-deli-sandwich-on-all-natural-white-loaf,280.0,9.0,29.0,22.0,moderate,low,low,other,False
+organic-yogurt-blueberry-strawberry,60.0,1.0,11.0,2.0,low,low,low,right before,False
+bacon-mac-cheese-bread-bowl,1180.0,38.0,164.0,43.0,high,high,high,other,False
+bacon-mac-cheese-large,1090.0,67.0,67.0,33.0,high,high,high,other,False
+bacon-mac-cheese-small,510.0,33.0,33.0,17.0,moderate,moderate,high,other,False
+broccoli-cheddar-mac-cheese,0.0,0.0,0.0,0.0,low,low,low,right before,False
+chicken-tortellini-alfredo,750.0,39.0,68.0,31.0,high,high,high,other,False
+signature-mac-cheese-large,980.0,62.0,66.0,33.0,high,high,high,other,False
+signature-mac-cheese-small,470.0,31.0,33.0,17.0,moderate,moderate,high,other,False
+tortellini-alfredo,720.0,39.0,68.0,25.0,moderate,high,high,other,False
+apple-cherry-cheese-pastry-ring,210.0,9.0,29.0,3.0,low,low,low,right before,False
+bear-claw,500.0,23.0,66.0,9.0,low,high,high,other,False
+brittany-cherry-cheese,290.0,13.0,42.0,5.0,low,moderate,moderate,other,False
+brittany-cheese-brittany,330.0,17.0,41.0,5.0,low,moderate,moderate,other,False
+brownie,400.0,13.0,68.0,6.0,low,high,moderate,other,False
+candy-cookie,410.0,19.0,59.0,5.0,low,moderate,moderate,other,False
+chocolate-chip-muffie,320.0,14.0,46.0,4.0,low,moderate,moderate,other,False
+chocolate-chipper-cookie,390.0,19.0,52.0,4.0,low,moderate,moderate,other,False
+cinnamon-crumb-coffee-cake,520.0,28.0,61.0,7.0,low,high,high,other,False
+cocoa-and-creme-cookie,170.0,10.0,21.0,1.0,low,low,moderate,other,False
+coconut-macaroon,130.0,7.0,17.0,1.0,low,low,low,right before,False
+cranberry-orange-muffin,480.0,19.0,71.0,6.0,low,high,moderate,other,False
+french-croissant-regular,260.0,16.0,27.0,6.0,low,low,moderate,other,False
+kitchen-sink-cookie,800.0,44.0,99.0,8.0,low,high,high,other,False
+lemon-drop-cookie,430.0,20.0,60.0,5.0,low,moderate,moderate,other,False
+oatmeal-raisin-with-berries-cookie,340.0,13.0,55.0,4.0,low,moderate,moderate,other,False
+orange-scone,540.0,20.0,80.0,8.0,low,high,moderate,other,False
+pecan-braid,490.0,28.0,52.0,8.0,low,moderate,high,other,False
+petite-chocolate-chipper-cookie,100.0,5.0,13.0,1.0,low,low,low,right before,False
+pumpkin-cookie,470.0,22.0,65.0,4.0,low,high,high,other,False
+pumpkin-muffin,570.0,21.0,87.0,7.0,low,high,high,other,False
+raspberry-almond-thumbprint-cookie,230.0,14.0,24.0,2.0,low,low,moderate,other,False
+tulip-cookie,440.0,21.0,58.0,4.0,low,moderate,high,other,False
+valentine-cookie,430.0,21.0,56.0,4.0,low,moderate,high,other,False
+cinnamon-roll,620.0,18.0,109.0,8.0,low,high,moderate,other,False
+wild-blueberry-mini-scone,160.0,7.0,22.0,3.0,low,low,low,right before,False
+wild-blueberry-muffin,460.0,18.0,69.0,6.0,low,high,moderate,other,False
+wild-blueberry-scone,470.0,19.0,67.0,8.0,low,high,moderate,other,False
+asian-sesame-vinaigrette-half,50.0,5.0,3.0,0.0,low,low,low,right before,False
+asian-sesame-vinaigrette-full,110.0,9.0,6.0,0.0,low,low,low,right before,False
+bbq-ranch-dressing-half,70.0,6.0,4.0,0.0,low,low,low,right before,False
+bbq-ranch-dressing-full,140.0,12.0,8.0,1.0,low,low,moderate,other,False
+caesar-dressing-half,80.0,8.0,2.0,0.0,low,low,low,right before,False
+caesar-dressing-full,160.0,16.0,3.0,1.0,low,low,moderate,other,False
+full-poppyseed-dressing,25.0,0.0,6.0,0.0,low,low,low,right before,False
+greek-dressingherb-vinaigrette-half,110.0,12.0,1.0,0.0,low,low,moderate,other,False
+greek-dressingherb-vinaigrette-full,220.0,24.0,3.0,0.0,low,low,high,other,False
+half-poppyseed-dressing,15.0,0.0,3.0,0.0,low,low,low,right before,False
+white-balsamic-apple-vinaigrette,0.0,0.0,0.0,0.0,low,low,low,right before,False
+asian-sesame-chicken-salad,0.0,0.0,0.0,0.0,low,low,low,right before,False
+bbq-chopped-chicken-salad,0.0,0.0,0.0,0.0,low,low,low,right before,False
+caesar-salad,0.0,0.0,0.0,0.0,low,low,low,right before,False
+chicken-caesar-salad-half,230.0,14.0,11.0,17.0,moderate,low,moderate,other,False
+chicken-caesar-salad-full,470.0,28.0,21.0,34.0,high,low,high,other,False
+citrus-asian-crunch-salad-with-chicken-half,330.0,19.0,22.0,18.0,moderate,low,moderate,other,False
+citrus-asian-crunch-salad-with-chicken-whole,650.0,38.0,44.0,35.0,high,moderate,high,other,False
+fuji-apple-with-chicken-salad-half,290.0,18.0,19.0,16.0,moderate,low,moderate,other,False
+fuji-apple-with-chicken-salad-full,580.0,36.0,38.0,32.0,high,moderate,high,other,False
+full-strawberry-poppyseed-with-chicken,0.0,0.0,0.0,0.0,low,low,low,right before,False
+greek-salad-half,200.0,18.0,7.0,4.0,low,low,moderate,other,False
+greek-salad-full,400.0,36.0,11.0,6.0,low,low,high,other,False
+greek-salad-with-chicken-whole,500.0,36.0,13.0,31.0,high,low,high,other,False
+green-goddess-cobb-salad-with-chicken-half,260.0,15.0,14.0,21.0,moderate,low,moderate,other,False
+green-goddess-cobb-salad-with-chicken-whole,530.0,30.0,27.0,42.0,high,low,high,other,False
+half-strawberry-poppyseed-with-chicken,180.0,7.0,17.0,15.0,moderate,low,low,other,False
+southwest-caesar-salad-with-chicken-half,310.0,24.0,11.0,16.0,moderate,low,high,other,False
+southwest-caesar-salad-with-chicken-whole,630.0,48.0,22.0,32.0,high,low,high,other,False
+southwest-chile-lime-ranch-salad-with-chicken,0.0,0.0,0.0,0.0,low,low,low,right before,False
+thai-chopped-chicken-salad-half,240.0,10.0,22.0,18.0,moderate,low,moderate,other,False
+thai-chopped-chicken-salad-full,490.0,21.0,43.0,37.0,high,moderate,high,other,False
+chipotle-bacon-melt-half,450.0,26.0,34.0,21.0,moderate,moderate,high,other,False
+chipotle-bacon-melt-whole,900.0,52.0,67.0,42.0,high,high,high,other,False
+chipotle-chicken-avocado-melt-half,430.0,21.0,40.0,21.0,moderate,moderate,high,other,False
+chipotle-chicken-avocado-melt-whole,850.0,41.0,80.0,41.0,high,high,high,other,False
+classic-grilled-cheese-on-all-natural-white-miche-half,350.0,18.0,33.0,16.0,moderate,moderate,moderate,other,False
+classic-grilled-cheese-on-all-natural-white-miche-whole,700.0,35.0,67.0,31.0,high,high,high,other,False
+croque-monsieur-croissant-toast,440.0,24.0,33.0,24.0,moderate,moderate,high,other,False
+french-ciabatta-dipper-half,580.0,28.0,47.0,35.0,high,moderate,high,other,False
+french-ciabatta-dipper-whole,1130.0,56.0,88.0,69.0,high,high,high,other,False
+fromage-croissant-toast,540.0,36.0,36.0,15.0,moderate,moderate,high,other,False
+frontega-chicken-panini-whole,730.0,29.0,79.0,39.0,high,high,high,other,False
+full-bacon-turkey-bravo-on-xl-tomato-basil,0.0,0.0,0.0,0.0,low,low,low,right before,False
+full-napa-almond-chicken-salad-on-sesame-semolina,630.0,32.0,62.0,28.0,high,high,high,other,False
+full-roasted-turkey-avocado-blt-on-sourdough,690.0,35.0,53.0,43.0,high,moderate,high,other,False
+green-goddess-caprese-melt,1000.0,43.0,117.0,36.0,high,high,high,other,False
+grilled-mac-cheese-sandwich-half,430.0,21.0,43.0,19.0,moderate,moderate,high,other,False
+grilled-mac-cheese-sandwich-whole,860.0,42.0,86.0,37.0,high,high,high,other,False
+half-bacon-turkey-bravo-on-xl-tomato-basil,320.0,11.0,34.0,23.0,moderate,moderate,moderate,other,False
+half-napa-almond-chicken-salad-on-sesame-semolina,320.0,16.0,31.0,14.0,moderate,moderate,moderate,other,False
+half-roasted-turkey-avocado-blt-on-sourdough,340.0,18.0,27.0,21.0,moderate,low,moderate,other,False
+smoked-ham-swiss-on-rye-half,320.0,15.0,24.0,21.0,moderate,low,moderate,other,False
+mediterranean-veggie-on-xl-tomato-basil-half,220.0,6.0,33.0,9.0,low,moderate,low,other,False
+modern-caprese-sandwich-half,430.0,20.0,43.0,24.0,moderate,moderate,moderate,other,False
+modern-caprese-sandwich-whole,860.0,39.0,85.0,43.0,high,high,high,other,False
+pepperoni-mozzarella-melt,990.0,38.0,114.0,49.0,high,high,high,other,False
+smokehouse-bbq-chicken-sandwich-half,380.0,15.0,41.0,21.0,moderate,moderate,moderate,other,False
+smokehouse-bbq-chicken-sandwich-whole,760.0,30.0,81.0,41.0,high,high,high,other,False
+smoky-buffalo-chicken-melt,830.0,19.0,115.0,50.0,high,high,moderate,well before,True
+spicy-chicken-ciabatta-dipper-whole,910.0,36.0,93.0,55.0,high,high,high,other,False
+steak-white-cheddar-panini-half,430.0,18.0,43.0,24.0,moderate,moderate,moderate,other,False
+teriyaki-chicken-sandwich-half,430.0,18.0,46.0,21.0,moderate,moderate,moderate,other,False
+teriyaki-chicken-sandwich-whole,870.0,37.0,93.0,42.0,high,high,high,other,False
+tuna-salad-on-honey-wheat-half,320.0,17.0,29.0,14.0,moderate,low,moderate,other,False
+apple,0.0,0.0,0.0,0.0,low,low,low,right before,False
+french-baguette-side,180.0,1.0,36.0,6.0,low,moderate,low,other,False
+panera-potato-chips,150.0,8.0,17.0,2.0,low,low,low,right before,False
+pickle-spear,5.0,0.0,1.0,0.0,low,low,low,right before,False
+sprouted-whole-grain-roll,170.0,1.0,33.0,6.0,low,moderate,low,other,False
+all-natural-turkey-chili-cup,190.0,8.0,22.0,14.0,moderate,low,low,other,False
+all-natural-turkey-chili-bowl,280.0,12.0,34.0,20.0,moderate,moderate,moderate,other,False
+all-natural-turkey-chili-bread-bowl,850.0,11.0,154.0,17.0,moderate,high,moderate,other,False
+baked-potato-soup,0.0,0.0,0.0,0.0,low,low,low,right before,False
+bistro-french-onion-soup-cup,230.0,10.0,28.0,8.0,low,low,moderate,other,False
+bistro-french-onion-soup-bowl,380.0,17.0,46.0,13.0,moderate,moderate,moderate,other,False
+bistro-french-onion-soup-bread-bowl,900.0,15.0,158.0,35.0,high,high,moderate,well before,True
+broccoli-cheddar-soup-cup,230.0,13.0,19.0,9.0,low,low,moderate,other,False
+broccoli-cheddar-soup-bowl,360.0,21.0,30.0,14.0,moderate,moderate,high,other,False
+broccoli-cheddar-soup-bread-bowl,900.0,18.0,149.0,35.0,high,high,moderate,well before,True
+chicken-noodle-soup-cup,110.0,3.0,13.0,10.0,moderate,low,low,other,False
+chicken-noodle-soup-bowl,160.0,5.0,19.0,14.0,moderate,low,low,other,False
+chicken-noodle-soup-bread-bowl,780.0,8.0,143.0,36.0,high,high,low,other,False
+cream-of-chicken-wild-rice-soup-cup,180.0,10.0,18.0,6.0,low,low,moderate,other,False
+cream-of-chicken-wild-rice-soup-bowl,260.0,16.0,27.0,10.0,moderate,low,moderate,other,False
+cream-of-chicken-wild-rice-soup-bread-bowl,840.0,15.0,148.0,33.0,high,high,moderate,well before,True
+creamy-tomato-soup-cup,230.0,15.0,24.0,4.0,low,low,moderate,other,False
+creamy-tomato-soup-bowl,340.0,21.0,34.0,5.0,low,moderate,high,other,False
+creamy-tomato-soup-bread-bowl,900.0,19.0,154.0,31.0,high,high,moderate,well before,True
+mexican-street-corn-chowder-cup,210.0,12.0,23.0,4.0,low,low,moderate,other,False
+mexican-street-corn-chowder-bread-bowl,880.0,17.0,153.0,31.0,high,high,moderate,well before,True
+southwest-chicken-tortilla-bowl-bowl,250.0,8.0,32.0,14.0,moderate,moderate,low,before,False
+southwest-chicken-tortilla-bowl-bread-bowl,820.0,9.0,150.0,36.0,high,high,low,other,False
+ten-vegetable-soup-cup,60.0,1.0,10.0,3.0,low,low,low,right before,False
+ten-vegetable-soup-bowl,100.0,2.0,15.0,5.0,low,low,low,right before,False
+teriyaki-chicken-broccoli-bowl,0.0,0.0,0.0,0.0,low,low,low,right before,False
+thai-chicken-soup-cup,160.0,10.0,12.0,6.0,low,low,moderate,other,False
+thai-chicken-soup-bowl,230.0,14.0,18.0,9.0,low,low,moderate,other,False
+thai-chicken-soup-bread-bowl,820.0,14.0,142.0,33.0,high,high,moderate,well before,True
+vegetarian-summer-corn-chowder,0.0,0.0,0.0,0.0,low,low,low,right before,False

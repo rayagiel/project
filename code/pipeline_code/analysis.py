@@ -28,7 +28,7 @@ def rank_carbs(carbs:float):
         return "moderate"
     return "low"
 
-def ranks_fats(fats:float):
+def rank_fats(fats:float):
     """
         This will rank fat levels as high, moderate, or low. 
         """
@@ -70,10 +70,11 @@ def add_classification(menu:pd.DataFrame):
     """
     menu["protein_rank"] = menu["protein"].apply(lambda row:rank_protein(row))
     menu["carbs_rank"] = menu["carbs"].apply(lambda row:rank_carbs(row))
-    menu["fats_rank"] = menu["fat"].apply(lambda row:ranks_fats(row))
+    menu["fats_rank"] = menu["fat"].apply(lambda row:rank_fats(row))
     menu["when"] = menu.apply(lambda row:classify_items(row["protein_rank"], row["carbs_rank"], row["fats_rank"]), axis=1)
     menu["post_workout"] = menu.apply(lambda row: identify_post_meals(row["when"]), axis=1)
     print("Menu classified!")
+    menu.to_csv("cache/menu/panera_menu_classified.csv", index=False)
     return menu
     
 def filter_menu(menu: pd.DataFrame, when: str):

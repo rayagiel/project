@@ -2,9 +2,6 @@
 
 Write tests like these for the functions in your project.
 """
-import importlib
-import sys
-from pathlib import Path
 
 import pandas as pd
 from playwright.sync_api import sync_playwright
@@ -22,7 +19,7 @@ def test_scraper():
         items = extract(playwright)
 
     assert items[0] == "cache/data/asiago-cheese-bagel.html"
-    assert items[-1] == "cache/data/vegetarian-summer-corn-chowder/bread-bowl.html"
+    assert items[-1] == "cache/data/vegetarian-summer-corn-chowder.html"
 
 
 def test_transform():
@@ -87,25 +84,30 @@ def test_identify_post_meals():
     assert identify_post_meals("other") == False
 
 def test_add_classification():
-    menu= add_classification("cache/menu/panera_menu_cleaned.csv")
-    assert "when" in menu.columns
-    assert "post_workout" in menu.columns
-    assert len(menu.columns) == 12
+    menu = pd.read_csv("cache/menu/panera_menu_cleaned.csv")
+    result = add_classification(menu)
+    assert "when" in result.columns
+    assert "post_workout" in result.columns
+    assert len(result.columns) == 10
 
 def test_filter_menu():
     menu = pd.DataFrame({"post_workout": [True, False]})
     menu2 = pd.DataFrame({"when": ["well before", "well before", "before", "right before"]})
     filtered = filter_menu(menu, "post workout")
     filtered2 = filter_menu(menu2, "well before")
-    assert len(filtered) == 2
+    assert len(filtered) == 1
+    assert len(filtered2) == 2
+    
 
 def test_call_api():
     syracuse = api_call("syracuse")
+    assert syracuse["status"] == "OK"
     assert "results" in syracuse
-    assert "location" in syracuse
+    assert len(syracuse["results"]) > 0
+    assert "location" in syracuse["results"][0]["geometry"]
 
 def test_extract_locations():
     syracuse_locations = extract_locations(api_call("syracuse"))
     assert len(syracuse_locations) > 0
     assert len(syracuse_locations) == 4 
-    assert syracuse_locations['results'][0]['geometry']['location']['lat'] == 43.0465956
+    assert syracuse_locations[0]['lat'] == 43.0465956

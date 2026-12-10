@@ -8,6 +8,8 @@ streamlit.testing.v1.AppTest).
 import subprocess
 import sys
 
+# I am not going to run a smoke test for the scraper page because that would require the entire page to be rescraped and that would take too long.
+
 
 def test_cleaning_runs():
     result = subprocess.run(

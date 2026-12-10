@@ -12,3 +12,5 @@ and show them on a map
 import streamlit as st
 
 st.title("What should you order at Panera?")
+st.text("Based on when you are going to workout, the app will suggest menu items for you to order.")
+st.selectbox("When are you going to workout?", ["In 3-4 Hours", "In 1-2 Hours", "Now", "Just Finished"])
