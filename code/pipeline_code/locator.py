@@ -24,6 +24,10 @@ import requests
 import json
 import os
 import re
+import os
+from dotenv import load_dotenv
+load_dotenv()
+api_key = os.getenv("CENT_API_KEY")
 
 def api_call(city)->dict:
     """
@@ -38,7 +42,7 @@ def api_call(city)->dict:
             locations = json.load(f)
     else:
       params = {"query": f"panera bread in {city}"}
-      headers ={"X-API-KEY": CET_API_KEY}
+      headers ={"X-API-KEY": api_key}
       url = f"https://portal.app.cent-su.org/api/google/places/textsearch"
       response = requests.get(url, headers=headers, params=params)
       response.raise_for_status()

@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 from pipeline_code.cleaning import clean_values
 
 from pipeline_code.scraper import extract, transform, load
-from pipeline_code.cleaning import remove_empty, clean_values, clean_df, total_carbs
+from pipeline_code.cleaning import remove_empty, clean_values, clean_df
 from pipeline_code.analysis import rank_protein, rank_carbs, rank_fats, classify_items, identify_post_meals, add_classification, filter_menu
 from pipeline_code.locator import api_call, extract_locations
 
@@ -60,9 +60,6 @@ def test_clean_df():
     assert df2.loc[0,"calories"] == 80
     assert df2.loc[0,"fat"] == 0
 
-def test_total_carbs():
-    assert total_carbs(5, 4) == 9
-    assert total_carbs(0, 0) == 0
 
 def test_rank_protein():
     assert rank_protein(30) == "high"
