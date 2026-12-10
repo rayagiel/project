@@ -8,27 +8,16 @@ eaten before the workout (3-4 hours), as pre-workout (1-2 hours), or after the w
 on protein, fat and carbohydrate amounts 
 '''
 import pandas as pd
-def remove_empty(menu:DataFrame):
+
+data_path = "cache/menu/panera_menu.csv"
+menu = pd.read_csv(data_path)
+def remove_empty(menu:pd.DataFrame):
     '''
     This function will remove any empty rows from the CSV file and any rows that have an empty value in any column.
     '''
     result = menu.copy()
     result2 = result.dropna()
     return result2
-
-def convert_rows(menu:DataFrame)->Dataframe:
-    '''
-    This function will convert all of the values in the dataframes from list to strings.
-    '''
-    menu = menu.copy()
-    for row in menu.itterows()->Dataframe:
-        row.item = row.item.replace("-"," ")
-        row.calories = int(row.calories)
-        row.fat = str(row.fat)
-        row.fiber = str(row.fiber)
-        row.sugars = str(row.sugars)
-        row.protein = str(row.protein)
-    return menu
 
 def clean_values(amount:str)->int:
     """
@@ -37,14 +26,32 @@ def clean_values(amount:str)->int:
     clean_value("5g") -> 5
     clean_value("10g") -> 10
     """
-    return int(amount.split("g")[0])
+    value = amount.replace("[", "").replace(']', '').replace("g","").replace("'", '')
+    if value == "":
+        value = "0"
+    else:
+        value = float(value)
+    return value
+
+def clean_df (menu:pd.DataFrame)->pd.DataFrame:
+    """
+    This function will clean the dataframe by removing any empty rows and converting 
+    all of the values in the dataframe from list to strings.
+    It will also clean the values in the dataframe by removing the 
+        "g" from the end of the values in the fat, fiber, sugars, and protein columns.
+    """
+    menu = remove_empty(menu)
+    menu["calories"] = menu["calories"].apply(lambda row: clean_values(row))
+    menu["fat"] = menu["fat"].apply(lambda row: clean_values(row))
+    menu["fiber"] = menu["fiber"].apply(lambda row: clean_values(row))
+    menu["sugars"] = menu["sugars"].apply(lambda row: clean_values(row))
+    menu["protein"] = menu["protein"].apply(lambda row: clean_values(row))
+    menu.to_csv("cache/menu/panera_menu_cleaned.csv", index=False)
+    print(f"Data loaded to cache/menu/panera_menu_cleaned.csv")
+    return menu
 
 
-def remove_irrevelant(menu: DataFrame)->Dataframe:
-    """
-    This function is to remove menu items that are irrelevant to the pipeline. Since the pipeline is focused on food, 
-    this will remove drinks and salad dressing by removing any item that has a value of 0 for 
-    calories, fat, fiber, sugars, or protein. 
-    has 
-    """
-    menu = menu.copy()
+if __name__ == "__main__":
+    
+   menu = clean_df(menu)
+   print(menu.sample(5))

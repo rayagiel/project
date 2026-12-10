@@ -21,10 +21,14 @@ url = "https://fastfoodnutrition.org/panera-bread/"
 
 # this sizes list has all of the options of the standard items on the menu. The scraper will go through each of 
 # these options and extract the nutritional data for each variation.
-variations = ["half", "full", "cup", 'bowl', 'bread-bowl', "whole", "black-pepper","asiago-cheese", 
-              'sea-salt', 'four-cheese', 'spinach-artichoke', 'spinach-bacon','ham-swiss',
-              'stawberries-pecans', 'almonds-quinoa-honey', 'berries-granola', 'medium', 'large',
-              'regular', 'small', '20-oz', '12-oz', 'cherry-cheese', 'cheese-brittany', 'chocolate']
+sizes = ["half", "full", "cup", 'bowl', 'bread-bowl', "whole",
+              'medium', 'large', 'regular', 'small', '20-oz', '12-oz', ]
+souffle = ['four-cheese', 'spinach-artichoke', 'spinach-bacon','ham-swiss']
+focaccia = ["black-pepper","asiago-cheese", 'sea-salt']
+brittany = ['cherry-cheese', 'cheese-brittany', 'chocolate']
+oatmeal =['strawberries-pecans', 'almonds-quinoa-honey', 'berries-granola'] 
+SKIP_CATEGORIES = ["drinks", "espresso_drinks", "frozen_drinks", "hot_drinks", "iced_drinks", "salad_dressings"]
+
 def extract(playwright: Playwright) -> list[str]:
     """
     This function with go through the website and extract all of the nutritional data for each menu item and save it to a csv file. 
@@ -45,6 +49,8 @@ def extract(playwright: Playwright) -> list[str]:
     headings = page.query_selector_all("h2")
     for heading in headings:
         category = heading.inner_text().replace(" ", "_").replace("&", "").replace(",", "").lower()
+        if category in SKIP_CATEGORIES:
+            continue
         box = heading.query_selector("xpath=following-sibling::div[1]")
         if box is None:
             continue
@@ -63,6 +69,17 @@ def extract(playwright: Playwright) -> list[str]:
         page.wait_for_selector("h1")
         options = page.query_selector("#contentarea > div:nth-child(3) > div.row > div:nth-child(2) > div:nth-child(1)")
         if options is not None:
+            if "oatmeal" in page.query_selector("h1").inner_text().lower():
+                variations = oatmeal
+            elif "souffle" in page.query_selector("h1").inner_text().lower():
+                variations = souffle
+            elif "focaccia" in page.query_selector("h1").inner_text().lower():
+                variations = focaccia
+            elif "brittany" in page.query_selector("h1").inner_text().lower():
+                variations = brittany
+            else:
+                variations = sizes
+        
             for size in variations:
                 size_path = f"cache/data/{name}-{size}.html"
                 if os.path.exists(size_path):
@@ -140,7 +157,10 @@ def load(data:list[dict], filename:str="panera_menu.csv"):
 if __name__ == "__main__":
     
     with sync_playwright() as playwright:
-        items = ["cache/data/apple.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
+        #items = ["cache/data/apple.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
+        items = extract(playwright)
         rows = transform(playwright, items)
+        #load(rows, "smoke_test.csv")
         load(rows, "panera_menu.csv")
         print(rows[1])
+        # i used the two lines to make sure transform and load worked without having to run extract each time

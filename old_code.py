@@ -30,3 +30,18 @@
 
 
 # transform
+
+
+# cleaning
+
+# def convert_rows(menu:pd.DataFrame)->pd.DataFrame:
+#     '''
+#     This function will convert all of the values in the dataframes from list to strings.
+#     '''
+#     menu = menu.copy()
+#     menu["item"] = menu["item"].str.replace("-", " ", regex=False)
+#     menu["fat"] = str(menu["fat"][0])
+#     menu["fiber"] =str(menu["fiber"][0])
+#     menu["sugars"] =str(menu["sugars"][0])
+#     menu["protein"] =str(menu["protein"][0])
+#     return menu
