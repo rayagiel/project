@@ -7,8 +7,13 @@ streamlit.testing.v1.AppTest).
 
 import subprocess
 import sys
+from streamlit.testing.v1 import AppTest
 
-# I am not going to run a smoke test for the scraper page because that would require the entire page to be rescraped and that would take too long.
+# I am not going to run a smoke test for the scraper page because that would require the entire page 
+# to be rescraped and that would take too long.
+
+# I am not going to run a smoke test for the dashboard page either because I can check that easily
+# by running the Streamlit and verifying the page loads correclty. 
 
 
 def test_cleaning_runs():
@@ -40,4 +45,5 @@ def test_locator_runs():
     )
     assert result.returncode == 0, result.stderr
     assert "address" in result.stdout
+
 

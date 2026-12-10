@@ -61,22 +61,39 @@ def identify_post_meals(when:str)->bool:
         return True
     else:
         return False
+    
+def remove_non_food(menu: pd.DataFrame):
+    """
+    This function removes all rows that have zero calories. It is going to remove salad dressings and drinks that were triggering
+    the immediately before a workout rule because of the low fat, protein, and carb content. It will also remove items with labels
+    late latte, iced or lemonde because they are not relevant, but have too many calories. 
+    """
+    non_food =["latte", "iced", "lemonade", "dressing", "cappuccino", "vinaigrette",'mocha', 'coffee']
+    menu = menu.copy()
+    menu = menu[menu["calories"]>20]
+    menu = menu[~menu["item"].str.contains("|".join(non_food))]
+    menu = menu
+    return menu
 
 def add_classification(menu:pd.DataFrame):
     """
     This function ranks the protein, carbs, and fats using the earlier functions but applied across the entire dataframe.
-    It will also add the "when" column based on the classify_items() function and the identify_post_meals() using that function.
-    This is the final menu version that will be used by the dashboard
+    It will also add the "when" column based on the classify_items() function and the identify_post_meals() using that function. It will also 
+    remove zero calorie items. 
+    This is the final menu version that will be used by the dashboard.
     """
+    menu = remove_non_food(menu)
     menu["protein_rank"] = menu["protein"].apply(lambda row:rank_protein(row))
     menu["carbs_rank"] = menu["carbs"].apply(lambda row:rank_carbs(row))
     menu["fats_rank"] = menu["fat"].apply(lambda row:rank_fats(row))
     menu["when"] = menu.apply(lambda row:classify_items(row["protein_rank"], row["carbs_rank"], row["fats_rank"]), axis=1)
     menu["post_workout"] = menu.apply(lambda row: identify_post_meals(row["when"]), axis=1)
+    
     print("Menu classified!")
     menu.to_csv("cache/menu/panera_menu_classified.csv", index=False)
     return menu
     
+
 def filter_menu(menu: pd.DataFrame, when: str):
     """
     Filter menu by when the meal is to be eaten. This function will be called in the dashboard and return the best options for the user 

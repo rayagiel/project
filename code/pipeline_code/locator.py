@@ -68,6 +68,7 @@ def extract_locations(locations:dict) -> dict:
     print("Extracted locations")
     return result
 
+
 if __name__ == "__main__":
     
    syracuse = api_call("syracuse")

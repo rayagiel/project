@@ -9,7 +9,7 @@ from pipeline_code.cleaning import clean_values
 
 from pipeline_code.scraper import extract, transform, load
 from pipeline_code.cleaning import remove_empty, clean_values, clean_df
-from pipeline_code.analysis import rank_protein, rank_carbs, rank_fats, classify_items, identify_post_meals, add_classification, filter_menu
+from pipeline_code.analysis import rank_protein, rank_carbs, rank_fats, classify_items, identify_post_meals, remove_non_food, add_classification, filter_menu
 from pipeline_code.locator import api_call, extract_locations
 
 items = ["cache/data/apple.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
@@ -70,6 +70,7 @@ def test_rank_carbs():
 def test_rank_fats():
     assert rank_fats(25) == "high"
     assert rank_fats(5) == "low"
+    assert rank_fats(15) == "moderate"
 
 def test_classify_items():
     assert classify_items("high", "high", "moderate") == "well before"
@@ -82,6 +83,12 @@ def test_identify_post_meals():
     assert identify_post_meals("well before") == True
     assert identify_post_meals("before") == False
     assert identify_post_meals("other") == False
+
+def test_remove_non_food():
+    df = pd.DataFrame({"item": ["latte", "apple"], "calories": [100, 80]})
+    df2 = remove_non_food(df)
+    assert len(df2) == 1
+
 
 def test_add_classification():
     menu = pd.read_csv("cache/menu/panera_menu_cleaned.csv")

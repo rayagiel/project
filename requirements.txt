@@ -8,4 +8,5 @@ streamlit
 playwright
 folium
 requests
+streamlit-folium
 -m pip install -r requirements.txt
