@@ -28,3 +28,14 @@ def test_analysis_runs():
     )
     assert result.returncode == 0, result.stderr
     assert "Menu classified!" in result.stdout
+
+def test_locator_runs():
+    result = subprocess.run(
+        [sys.executable, "code/pipeline_code/locator.py"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "address" in result.stdout
+

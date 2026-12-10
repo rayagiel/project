@@ -48,7 +48,7 @@ def api_call(city)->dict:
     return locations
 
     
-  def extract_locations(locations:dict) -> dict:
+def extract_locations(locations:dict) -> dict:
     """
     This function takes the response from the api call, where that it be a cache hit or a cache miss and extracts the top four
     panera bread locations for the requested city. This function will return a dictionary with the address for the user and the 
@@ -61,5 +61,11 @@ def api_call(city)->dict:
         lon = locations['results'][i]['geometry']['location']['lng']
         row = {"address": address, "lat": lat, "lon": lon}
         result[i] = row
+    print("Extracted locations")
     return result
 
+if __name__ == "__main__":
+    
+   syracuse = api_call("syracuse")
+   locations = extract_locations(syracuse)
+   print(locations)

@@ -13,7 +13,7 @@ from pipeline_code.cleaning import clean_values
 from pipeline_code.scraper import extract, transform, load
 from pipeline_code.cleaning import remove_empty, clean_values, clean_df, total_carbs
 from pipeline_code.analysis import rank_protein, rank_carbs, rank_fats, classify_items, identify_post_meals, add_classification, filter_menu
-from pipeline_code.locator import call_api, extract_location
+from pipeline_code.locator import api_call, extract_locations
 
 items = ["cache/data/apple.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
 
@@ -103,4 +103,12 @@ def test_filter_menu():
     assert len(filtered) == 2
 
 def test_call_api():
-    
+    syracuse = api_call("syracuse")
+    assert "results" in syracuse
+    assert "location" in syracuse
+
+def test_extract_locations():
+    syracuse_locations = extract_locations(api_call("syracuse"))
+    assert len(syracuse_locations) > 0
+    assert len(syracuse_locations) == 4 
+    assert syracuse_locations['results'][0]['geometry']['location']['lat'] == 43.0465956
