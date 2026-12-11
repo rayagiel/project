@@ -26,7 +26,7 @@ tab1, tab2, tab3 = st.tabs(["Menu Selector", "Panera Finder", "Full Menu"])
 with tab1:
     st.header("Menu Selector")
     time = st.selectbox("When are you working out?", ["In 3-4 Hours", "In 1-2 Hours", "Right Now", "Post Workout"],
-                        index = None, placeholder="Select when you are working out.")
+                        index = None, placeholder="Select when you are working out.")ss -ltnp | grep -E "8501|38501"
     if time:
         if time == "In 3-4 Hours":
             when = "well before"

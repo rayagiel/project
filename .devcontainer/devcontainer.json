@@ -6,7 +6,7 @@
   "postCreateCommand": "pip install --no-cache-dir -r requirements.txt",
   "forwardPorts": [
     38888,
-    8501,
+    38501,
     38000,
     6080
   ],
