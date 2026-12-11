@@ -19,7 +19,7 @@ from pipeline_code.locator import api_call, extract_locations
 menu = pd.read_csv("cache/menu/panera_menu_classified.csv")
 
 st.title("What should you order at Panera?")
-st.text("Based on when you are working out, the app will suggest menu items for you to order.")
+st.text("Based on when you are working out, the app will suggest menu items for you to order. Three to four hours before, it will be an item with high protein and carbrs and a moderate amount of fats. One to two hours before, the item will be low in fat and moderate in carbs and protien. Immediately before, the item will be low in protein, carbs, and fats. Post workout items are the same as items for 3-4 hours before.")
 tab1, tab2, tab3 = st.tabs(["Menu Selector", "Panera Finder", "Full Menu"])
 
 
@@ -38,17 +38,18 @@ with tab1:
             when = "post workout"
         filtered = filter_menu(menu, when)
         options = []
+        st.write("item | cals | carbs | fats | protein")
         for row in filtered.itertuples():
             item = row.item.replace("-", " ").title()
             calories = row.calories
             carbs = row.carbs
-            fats = row.fats
+            fats = row.fat
             protein = row.protein
-            cals = f" ({calories} cal)"
-            carbs = f" ({carbs} grams)"
+            cals = f" {calories} cal"
+            carbs = f" {carbs} grams"
             fats = f" ({fats} grams)"
-            protein = f" ({protein} grams)"
-            options.append(item + "|" + cals + "|" + carbs + "|" + fats + "|" + protein)
+            protein = f" {protein} grams"
+            options.append(item + "| " + cals + "| " + carbs + "| " + fats + "| " + protein)
         st.subheader("Menu Options")
         for i in options:
             st.write(i + " ")
@@ -97,16 +98,17 @@ with tab2:
 with tab3:
     st.header("Full Menu")
     options = []
+    st.write("item | cals | carbs | fats | protein")
     for row in menu.itertuples():
         item = row.item.replace("-", " ").title()
         calories = row.calories
         carbs = row.carbs
-        fats = row.fats
+        fats = row.fat
         protein = row.protein
-        cals = f" ({calories} cal)"
-        carbs = f" ({carbs} grams)"
-        fats = f" ({fats} grams)"
-        protein = f" ({protein} grams)"
-        options.append(item + "|" + cals + "|" + carbs + "|" + fats + "|" + protein)
+        cals = f" {calories} cal"
+        carbs = f" {carbs} grams"
+        fats = f" {fats} grams"
+        protein = f" {protein} grams"
+        options.append(item + " | " + cals + " | " + carbs + " | " + fats + " | " + protein)
         for i in options:
-            st.write(i )
+            st.write(i)
