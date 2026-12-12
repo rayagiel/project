@@ -1,55 +1,46 @@
-# IST356 Project
+# IST356 Project: What Should you order at Panera?
 
-This is an **empty project repository**. Fork it to start your IST356 project. It has the same development environment as the course repository and the assignments, so everything you used in class (Python, pandas, Streamlit, FastAPI, Playwright, Jupyter, pytest) is ready to go.
+This is a datapipeline that scrapes Panera's page on FastFoodNutrion.org, which has the nutritional information for all of the items on the Panera Bread menu. Each item has its own page that is saved into the cache folder. This pipeline scrapes every html file for every item's name, number of calories, grams of fats, grams of proteins, and grams of carbs. The data is compiled into a dataframe and saved into a JSON file. 
 
-**Project details, requirements, what to turn in, and the rubric are in the syllabus:**
-https://mafudge.github.io/ist356/syllabus.html#project
+The data is then cleaned so it can be manipulated and analyzed. This includes converting the data types and removing empty lines. Once the data is cleaned, the pipeline analyzes each item on the menu and classifies it as "well before", "before", or "right before" based on its protein, carbohydrate and fat content. Each of those categories is ranked as "high", "moderate", or "low". Anything that is classified as "well before" is also labeled as a post workout item. After every menu item is classified, the data is written to the final csv, "panera_menu_classified.csv". 
 
-## Getting Started
+This dashboard uses this file to return a list of menu items that fit the users workout timeframe. The user picks where their workout is 3-4 hours away, 1-2 hours away, right now, or if they are post-workout. In the dashboard, there are two additional tabs where the user can enter their location and see the top four Panera locations in their city as a pin on a map and the entire Panera Bread menu. 
 
-1. Fork this repository to your own GitHub account.
-2. Open your fork in a GitHub Codespace, or clone it and choose **Reopen in Container** in VS Code (you need Docker Desktop). It uses the same `mafudge/ist356` image as the course.
-3. If your project needs a package the image doesn't have, add it to `requirements.txt`. It is installed when the container is created, or you can run `pip install -r requirements.txt` yourself.
+**Data Source:**
+https://fastfoodnutrition.org/#google_vignette
+This main page has every single item. The scraper uses this page as a starting point and accesses the individual page with the nutritional information for each item and its various sizes and options. 
 
 ## Folder Layout
 
 | Folder / File | What goes there |
 | --- | --- |
-| `code/` | Your project's Python code. `code/project.py` is a small example; replace it with your own. |
-| `tests/` | Your tests. `test_unit.py` and `test_smoke.py` are examples to copy. |
-| `cache/` | Files your programs save, such as data you download and the output of each pipeline step. |
-| `requirements.txt` | Any extra packages your project needs. |
+| `code/` |  `code/pipeline/scaper.py` follows the ETL format. It extracts the data, transforms each html into a dictionary, and writes each dictionary to a dataframe and stores it as a CSV. |
+| `code/` |  `code/pipeline/cleaning.py` takes the data written from load() and removes incorrect rows, converts the data into strings and floats. |
+| `code/` |  `code/pipeline/analysis.py` takes the cleaned data and analyzes it. Each item is given a rank "high", "moderate", or "low" for fats, carbohydrates, and fats. It removes non-food items from the dataframe, like drinks, coffees, and salad dressings. It classifies each remaining item as "well before", "before", "right before", or "post workout" based on their fats, carbs, and protein rankings. It writes the data into a CSV file.  |
+| `code/` |  `code/pipeline/locator.py` calls the Gooogle Text Search API to locate Panera's in the city the user enters. Every API call is cached, so it is saved as a json. The second half of this page extracts the addresses and coordinates of the top 4 locations from the API response. |
+| `code/` |  `code/dashboard.py` is the final product. It uses the CSV finalized in analysis.py to recommend menu items to the user. It also uses the ouputs of locator.py to show users the top 4 Panera locations in their city and uses the coordinates to show each location on the map. The dashboard also shows users the entire Panera menu with nutritional information. |
+| `tests/` | `test_unit.py` has a unit test for each function except for the extract() function. That function call scrapes almost 300 pages so I tested it myself. and `test_smoke.py` are examples to copy. |
+| `tests/` | `test_smoke.py` has a smoke test to make sure the pages, cleaning.py, analysis.py, and locator.py run without crashing since their are intermediate steps. The scraper.py page I tested by verifying the outputs written to the cache folder. The dashboard.py file I tested by running it in Streamlit |
+| `cache/` | This folder has all of the data that is saved to the repository. Every Panera menu item has an html file saved in the data folder. The menu folder holds the 3 versions of the compiled menus. The geo folder saves each API call from locator.py. |
+| `requirements.txt` | This document has all of the required modules for the project. |
 
 ## Running Your Code
 
-These are the same launch configurations as the course repo. From the VS Code **Run and Debug** panel, open a file and choose:
+1. Fork this repository to your own GitHub account.
+2. Open your fork in a GitHub Codespace, or clone it and choose Reopen in Container in VS Code (you need Docker Desktop).
+3. Once in the repository, open the file code/dashboard.py as a Streamlit app. This is the only file that needs to be run for the pipeline from the user's prospective. The other modules prepare and analyze the data that is called by the dashboard page. 
 
 - **Python Debugger: Current File** runs the open file as a Python program.
 - **Streamlit Run: Current File** runs the open file as a Streamlit app.
-- **FastAPI Run: Current File** runs the open file as a FastAPI app with auto-reload.
+
 
 From a terminal, run the commands from the repository root:
 
 ```bash
-python code/project.py
-streamlit run code/your_app.py
+streamlit run code/dashboard.py
 ```
 
-## Running Tests
+## AI Statement
 
-The tests work the same way as in the assignments. Use the **Testing** panel in VS Code, or run this from the repository root:
+I used claude.ai and the AI autocomplete in my project. For the autocomplete, I used it when the code it produced was appropriate and correct. At times the code worked based on my existing code and docstring, but at other times it was wrong and I needed to correct it. With Claude, I mainly used Claude to troubleshoot my error messages. When I did not understand what the error messsage was or what it would saying, I would use Claude to explain the issue in plain English so I could figure out where my code was failing. I also used Claude to help me work through an issue I experienced scraping when the scraper would save a loading page instead of the nutition facts page. My scraper saved a page once the heading apppeared, but it still saved even if the heading was "Just a moment". Claude helped me find a solution, which was to add an extra line of code that made sure the heading loaded, but that it did not include "just a moment" before it saved. 
 
-```bash
-pytest tests
-```
-
-There are two kinds of example tests:
-
-- **Unit tests** (`tests/test_unit.py`) check one function at a time on small inputs you can work out by hand.
-- **Smoke tests** (`tests/test_smoke.py`) run a whole program and check that it finishes without crashing.
-
-`conftest.py` makes the modules in `code/` importable from your tests (`from project import word_count`). It also runs every test from the repository root, so paths like `cache/data.csv` work the same in your tests and your programs.
-
-## Your README
-
-When you turn in your project, replace this file with your own `README.md`. See the syllabus for what it must include.
