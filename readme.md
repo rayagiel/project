@@ -15,13 +15,13 @@ This main page has every single item. The scraper uses this page as a starting p
 | Folder / File | What goes there |
 | --- | --- |
 | `code/pipeline/scaper.py` | This page follows the ETL format. It extracts the data, transforms each html into a dictionary, and writes each dictionary to a dataframe and stores it as a CSV. |
-| ``code/pipeline/cleaning.py`/` | This page takes the data written from load() and removes incorrect rows, converts the data into strings and floats. |
+| `code/pipeline/cleaning.py` | This page takes the data written from load() and removes incorrect rows, converts the data into strings and floats. |
 | `code/pipeline/analysis.py` ` | This page takes the cleaned data and analyzes it. Each item is given a rank "high", "moderate", or "low" for fats, carbohydrates, and fats. It removes non-food items from the dataframe, like drinks, coffees, and salad dressings. It classifies each remaining item as "well before", "before", "right before", or "post workout" based on their fats, carbs, and protein rankings. It writes the data into a CSV file.  |
 | `code/pipeline/locator.py` | This page calls the Gooogle Text Search API to locate Panera's in the city the user enters. Every API call is cached, so it is saved as a json. The second half of this page extracts the addresses and coordinates of the top 4 locations from the API response. |
 | `code/dashboard.py` | This page  is the final product. It uses the CSV finalized in analysis.py to recommend menu items to the user. It also uses the ouputs of locator.py to show users the top 4 Panera locations in their city and uses the coordinates to show each location on the map. The dashboard also shows users the entire Panera menu with nutritional information. |
-| `test_unit.py` | This page has a unit test for each function except for the extract() function. That function call scrapes almost 300 pages so I tested it myself. |
+| `test_unit.py` | This page has a unit test for each function. |
 | `test_smoke.py` | This page has a smoke test to make sure the pages, cleaning.py, analysis.py, and locator.py run without crashing since their are intermediate steps. The scraper.py page I tested by verifying the outputs written to the cache folder. The dashboard.py file I tested by running it in Streamlit |
-| `cache/data` | This folder has all of the data that is saved to the repository. Every Panera menu item has an html file saved in the data folder. The menu folder holds the 3 versions of the compiled menus. The geo folder saves each API call from locator.py. |
+| `cache/data` | This folder has all of the data that is saved to the repository. Every Panera menu item has an html file saved in the data folder. |
 | `cache/menu` | This holds the 3 versions of the compiled menus, including the orginal menu from  scraper.py, the cleaned menu from cleaning.py and the classified menu from analysis.py. |
 | `cache/geo` | This folder saves each API call from locator.py as a json labeled with the city name. |
 | `requirements.txt` | This document has all of the required modules for the project. |

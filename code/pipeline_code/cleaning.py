@@ -23,8 +23,8 @@ def clean_values(amount:str)->int:
     """
     This function will take the value in grams, like this "5g" and 
     convert it from an integer into a string. 
-    clean_value("5g") -> 5
-    clean_value("10g") -> 10
+    clean_value(["5g"]) -> 5
+    clean_value(["10g"]) -> 10
     """
     value = amount.replace("[", "").replace(']', '').replace("g","").replace("'", '')
     if value == "":
