@@ -15,6 +15,7 @@ This will also compile a list of all panera bread locations across the united st
 
 
 from playwright.sync_api import Playwright, sync_playwright, expect
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 import pandas as pd
 import os
 url = "https://fastfoodnutrition.org/panera-bread/"
@@ -42,6 +43,8 @@ def extract(playwright: Playwright) -> list[str]:
     context = browser.new_context()
     page = context.new_page()
     page.goto(url)
+    page.wait_for_function("() => !document.title.toLowerCase().includes('just a moment')", timeout=45000)
+    page.wait_for_selector("li.filter_target a", timeout=15000)
     
     #for heading in headings:
     items = []
@@ -63,8 +66,12 @@ def extract(playwright: Playwright) -> list[str]:
             result.append(path)
             continue
 
-        page.goto(f"https://fastfoodnutrition.org{href}")
-        page.wait_for_selector("h1")
+        try:
+            page.goto(f"https://fastfoodnutrition.org{href}")
+            page.wait_for_function("() => !document.title.toLowerCase().includes('just a moment')", timeout=45000)
+            page.wait_for_selector("h1", timeout=15000)
+        except Exception:
+            continue
         options = page.query_selector("#contentarea > div:nth-child(3) > div.row > div:nth-child(2) > div:nth-child(1)")
         if options is not None:
             if "oatmeal" in page.query_selector("h1").inner_text().lower():
@@ -85,11 +92,21 @@ def extract(playwright: Playwright) -> list[str]:
                     continue
                 try:
                     response = page.goto(f"https://fastfoodnutrition.org{href}/{size}")
-                except TimeoutError:
+                except PlaywrightTimeoutError:
                     continue
-                if response is None or response.status != 200:
+                if response is None:
+                    continue
+                if response.status in (403, 503):
+                    try:
+                        page.wait_for_function("() => !document.title.toLowerCase().includes('just a moment')", timeout=30000)
+                        page.wait_for_selector("h1", timeout=10000)
+                    except Exception:
+                        continue
+                elif response.status != 200:
                     continue
                 if page.url != f"https://fastfoodnutrition.org{href}/{size}":
+                    continue
+                if "just a moment" in page.title().lower():
                     continue
                 result.append(size_path)
                 with open(size_path, "w", encoding="utf-8") as f:

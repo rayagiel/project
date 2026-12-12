@@ -65,7 +65,6 @@ def extract_locations(locations:dict) -> dict:
         lon = locations['results'][i]['geometry']['location']['lng']
         row = {"address": address, "lat": lat, "lon": lon}
         result[i] = row
-    print("Extracted locations")
     return result
 
 

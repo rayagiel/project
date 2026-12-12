@@ -47,9 +47,9 @@ with tab1:
             protein = row.protein
             cals = f" {calories} cal"
             carbs = f" {carbs} grams"
-            fats = f" ({fats} grams)"
+            fats = f" {fats} grams"
             protein = f" {protein} grams"
-            options.append(item + "| " + cals + "| " + carbs + "| " + fats + "| " + protein)
+            options.append(item + " | " + cals + " | " + carbs + " | " + fats + " | " + protein)
         st.subheader("Menu Options")
         for i in options:
             st.write(i + " ")

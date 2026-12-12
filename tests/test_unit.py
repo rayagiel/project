@@ -19,15 +19,15 @@ def test_scraper():
         items = extract(playwright)
 
     assert items[0] == "cache/data/asiago-cheese-bagel.html"
-    assert items[-1] == "cache/data/vegetarian-summer-corn-chowder.html"
+    assert items[-1] == "vegetarian-summer-corn-chowder-bread-bowl.html"
 
 
 def test_transform():
     with sync_playwright() as playwright:
-        items = ["cache/data/apple.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
+        items = ["cache/data/asiago-cheese-bagel.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
         rows = transform(playwright, items)
 
-    assert rows[0] == {'item': "apple", 'calories': ['80'], 'fat': ['0g'], 'fiber': ['4g'], 'sugars': ['15g'], 'protein': ['0g']}
+    assert rows[0] == {'item': "asiago-cheese-bagel", 'calories': ['320'], 'fat': ['5g'], 'carbs': ['55g'], 'protein': ['14g']}
     assert len(rows) == 3
 
 
@@ -52,10 +52,10 @@ def test_clean_values():
     assert clean_values("10g") == 10
 
 def test_clean_df():
-    df = pd.DataFrame({"calories": ["80"], "fat": ["0g"], "fiber": ["4g"], "sugars": ["15g"], "protein": ["0g"]})
+    df = pd.DataFrame({"calories": ["80"], "carbs": ["4g"], "fat": ["15g"], "protein": ["0g"]})
     df2 = clean_df(df)
     assert df2.loc[0,"calories"] == 80
-    assert df2.loc[0,"fat"] == 0
+    assert df2.loc[0,"carbs"] == 4
 
 
 def test_rank_protein():
