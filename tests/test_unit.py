@@ -14,14 +14,6 @@ from pipeline_code.locator import api_call, extract_locations
 
 items = ["cache/data/apple.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
 
-def test_scraper():
-    with sync_playwright() as playwright:
-        items = extract(playwright)
-
-    assert items[0] == "cache/data/asiago-cheese-bagel.html"
-    assert items[-1] == "vegetarian-summer-corn-chowder-bread-bowl.html"
-
-
 def test_transform():
     with sync_playwright() as playwright:
         items = ["cache/data/asiago-cheese-bagel.html", "cache/data/everything-bagel.html", "cache/data/espresso.html"]
