@@ -30,7 +30,8 @@ This main page has every single item. The scraper uses this page as a starting p
 
 1. Fork this repository to your own GitHub account.
 2. Open your fork in a GitHub Codespace, or clone it and choose Reopen in Container in VS Code (you need Docker Desktop).
-3. Once in the repository, open the file code/dashboard.py as a Streamlit app. This is the only file that needs to be run for the pipeline from the user's prospective. The other modules prepare and analyze the data that is called by the dashboard page. 
+3. Copy `.env.example` to a `.env` and add your own API key.
+4. Once in the repository, open the file code/dashboard.py as a Streamlit app. This is the only file that needs to be run for the pipeline from the user's prospective. The other modules prepare and analyze the data that is called by the dashboard page. 
 
 - **Python Debugger: Current File** runs the open file as a Python program.
 - **Streamlit Run: Current File** runs the open file as a Streamlit app.
