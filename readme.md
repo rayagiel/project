@@ -7,7 +7,7 @@ The data is cleaned by converting the data into floats and removing empty rows. 
 The dashboard uses this file to return a list of menu items that fit the user's workout timeframe, which is collected as an input from the dashboard. The user picks whether their workout is 3-4 hours away, 1-2 hours away, right now, or if they are post-workout. In the dashboard, there are two additional tabs where the user can enter their location and see four Panera locations in their city as a pin on a map and the entire Panera Bread menu. 
 
 **Data Source:**
-https://fastfoodnutrition.org/#google_vignette
+https://fastfoodnutrition.org/panera-bread#google_vignette
 This main page has every single item. The scraper uses this page as a starting point and accesses the individual page with the nutritional information for each item and its various sizes and options. 
 
 ## Running Your Code
